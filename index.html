@@ -1,0 +1,5808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- AOS CSS Link -->
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <title>Vishu Maths</title>
+ 
+  <!-- Google Font (Sinhala and English) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+  margin: 0;
+  padding: 0;    
+  box-sizing: border-box;
+  font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;  
+}
+body{
+    background-color: black;
+}
+
+/* Hero Section (Full Screen) */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* PC වලට */
+  height: 100dvh; /* Mobile screen එකට හරියටම ෆිට් වෙන්න */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 8%;
+}
+
+/* Background Photo Slider Container */
+.bg-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Slides Base Styling */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: slideAnimation 16s infinite; /* 4 Photos x 4 Seconds = 16s cycle */
+}
+
+/* ඡායාරූප 4 හි Image Links (මෙතනට ඔයාගේ Photo Links දාන්න) */
+.slide-1 {
+  background-image: url('t1.jpg');
+  animation-delay: 0s;
+}
+
+.slide-2 {
+  background-image: url('t2.jpg');
+  animation-delay: 4s;
+}
+
+.slide-3 {
+  background-image: url('t3.jpg');
+  animation-delay: 8s;
+}
+
+.slide-4 {
+  background-image: url('t4.jpg');
+  animation-delay: 12s;
+}
+
+/* Photo 4 මාරු වෙන Animation Keyframes */
+@keyframes slideAnimation {
+  0% { opacity: 0; }
+  6% { opacity: 1; }   /* Fade in */
+  25% { opacity: 1; }  /* Visible for 4 seconds */
+  31% { opacity: 0; }  /* Fade out */
+  100% { opacity: 0; }
+}
+
+/* Dark Gradient Overlay for Text Visibility */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+  z-index: 2;
+}
+
+/* Content Area */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 650px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Brand / Logo Title */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.brand-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+/* Main Big Title */
+.main-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.orange-text {
+  color: #ff7300; /* Screenshot එකේ තියෙන Orange Color එක */
+}
+
+/* Description Text */
+.description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #f0f0f0;
+  font-weight: 400;
+}
+
+/* Buttons Styling */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 24px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #ff7300;
+  color: #ffffff;
+  border: 2px solid #ff7300;
+}
+
+.btn-primary:hover {
+  background-color: #e06500;
+}
+
+.btn-outline {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px);
+}
+
+.btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile & Tablet responsiveness */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 0 6%;
+  }
+
+  .main-title {
+    font-size: 2.4rem;
+  }
+
+  .description {
+    font-size: 0.98rem;
+  }
+
+  .brand-name {
+    font-size: 0.88rem;
+  }
+}
+
+/* PC Design Adjustment */
+@media (min-width: 992px) {
+  .btn-group {
+    flex-direction: row; /* PC එකේදී Button දෙක පසෙකින් තැබීමට */
+    width: auto;
+  }
+
+  .btn {
+    width: auto;
+    padding: 14px 32px;
+  }
+}
+
+
+/*result count*/
+/* Results Section Black & Gold Theme */
+.results-section {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.results-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Gold Sub-tag */
+.sub-tag {
+  color: #d4af37;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* White Section Title */
+.section-title {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 45px;
+  font-weight: 800;
+}
+
+/* Counters Grid Layout */
+.counters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Counter Card Styling */
+.counter-card {
+  background: #111111;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  padding: 35px 20px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.counter-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffd700;
+}
+
+/* Gold Gradient Numbers */
+.counter-number {
+  font-size: 3.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #ffd700 60%, #d4af37 100%);
+  
+  /* Standard & WebKit Properties */
+  background-clip: text;
+  -webkit-background-clip: text;
+  
+  /* Text Color Transparency */
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  
+  margin-bottom: 8px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Text Label */
+.counter-label {
+  font-size: 1rem;
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .results-section {
+    padding: 50px 15px;
+  }
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  .counter-number {
+    font-size: 2.6rem;
+  }
+}
+
+
+/*result poto*/
+/* Orbit Section Background */
+.students-orbit-section {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 70px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.orbit-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Orbit Wrapper (PC Size) */
+.orbit-wrapper {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  margin: 50px auto 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Center Gold Badge */
+.center-hub {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+  border: 2px solid #ffd700;
+  color: #ffd700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+  z-index: 5;
+}
+
+.hub-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hub-sub {
+  font-size: 0.65rem;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+
+/* Outer Orbit Track Line & Rotation */
+.orbit-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px dashed rgba(212, 175, 55, 0.3);
+  animation: rotateOrbit 25s linear infinite; /* කැරකෙන වේගය (25s) වෙනස් කළ හැක */
+}
+
+/* User එක උඩට Mouse එක ගෙනිච්චම Pause වෙන්න */
+.orbit-wrapper:hover .orbit-ring,
+.orbit-wrapper:hover .student-circle img {
+  animation-play-state: paused;
+}
+
+/* Student Photo Circles */
+.student-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 75px;
+  height: 75px;
+  margin-top: -37.5px;
+  margin-left: -37.5px;
+  border-radius: 50%;
+  border: 2px solid #ffd700;
+  background: #111;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.student-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: counterRotate 25s linear infinite; /* ඡායාරූපය කෙළින්ම තබා ගැනීමට */
+}
+
+/* Angle Positioning for 8 Items (Radius: 180px) */
+.item-1 { transform: rotate(0deg) translate(180px) rotate(0deg); }
+.item-2 { transform: rotate(45deg) translate(180px) rotate(-45deg); }
+.item-3 { transform: rotate(90deg) translate(180px) rotate(-90deg); }
+.item-4 { transform: rotate(135deg) translate(180px) rotate(-135deg); }
+.item-5 { transform: rotate(180deg) translate(180px) rotate(-180deg); }
+.item-6 { transform: rotate(225deg) translate(180px) rotate(-225deg); }
+.item-7 { transform: rotate(270deg) translate(180px) rotate(-270deg); }
+.item-8 { transform: rotate(315deg) translate(180px) rotate(-315deg); }
+
+/* Animation Keyframes */
+@keyframes rotateOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes counterRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* Mobile Screen Responsiveness (Resize for Small Displays) */
+@media (max-width: 500px) {
+  .orbit-wrapper {
+    width: 290px;
+    height: 290px;
+    margin-top: 35px;
+  }
+
+  .center-hub {
+    width: 80px;
+    height: 80px;
+  }
+
+  .hub-title {
+    font-size: 1rem;
+  }
+
+  .hub-sub {
+    font-size: 0.55rem;
+  }
+
+  .student-circle {
+    width: 55px;
+    height: 55px;
+    margin-top: -27.5px;
+    margin-left: -27.5px;
+  }
+
+  /* Mobile Radius Adjustment (Radius: 120px) */
+  .item-1 { transform: rotate(0deg) translate(120px) rotate(0deg); }
+  .item-2 { transform: rotate(45deg) translate(120px) rotate(-45deg); }
+  .item-3 { transform: rotate(90deg) translate(120px) rotate(-90deg); }
+  .item-4 { transform: rotate(135deg) translate(120px) rotate(-135deg); }
+  .item-5 { transform: rotate(180deg) translate(120px) rotate(-180deg); }
+  .item-6 { transform: rotate(225deg) translate(120px) rotate(-225deg); }
+  .item-7 { transform: rotate(270deg) translate(120px) rotate(-270deg); }
+  .item-8 { transform: rotate(315deg) translate(120px) rotate(-315deg); }
+}
+
+
+
+/*class time table*/
+/* Schedule Section Styling */
+.schedule-section {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.schedule-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.schedule-section .sub-tag {
+  color: #d4af37;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.schedule-section .section-title {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 45px;
+  font-weight: 800;
+}
+
+/* Grid Layout (Default PC: 3 columns) */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  text-align: left;
+}
+
+/* Institute Card Styling */
+.institute-card {
+  background: #111111;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.institute-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffd700;
+}
+
+/* Header (Logo + Name + Location) */
+.inst-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.inst-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.inst-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.inst-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.inst-location {
+  font-size: 0.8rem;
+  color: #d4af37;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+/* Batch Content Box */
+.batch-content {
+  margin-top: 15px;
+}
+
+.batch-box {
+  padding: 6px 0;
+}
+
+.batch-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffd700;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.batch-time {
+  font-size: 0.85rem;
+  color: #dcdcdc;
+  line-height: 1.4;
+}
+
+/* Inner Divider line separating 2027 and 2028 */
+.inner-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.2);
+  margin: 10px 0;
+}
+
+/* Mobile Screen Responsiveness: Box 2 per row */
+@media (max-width: 768px) {
+  .schedule-section {
+    padding: 50px 10px;
+  }
+
+  .schedule-section .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  /* Mobile එකේදී box 2ක් පසෙකින් පෙන්වීමට */
+  .schedule-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .institute-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .inst-header {
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .inst-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .inst-name {
+    font-size: 0.82rem;
+  }
+
+  .inst-location {
+    font-size: 0.7rem;
+  }
+
+  .batch-title {
+    font-size: 0.78rem;
+  }
+
+  .batch-time {
+    font-size: 0.72rem;
+  }
+
+  .inner-divider {
+    margin: 8px 0;
+  }
+}
+
+
+/*text animation*/
+/* Base Styling for Scroll Text Animations */
+.scroll-anim {
+  opacity: 0;
+  transition: opacity 0.8s ease-out, transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* Effect 1: Fade Up */
+.scroll-anim.fade-up {
+  transform: translateY(80px);
+}
+
+/* Effect 2: Fade In Left */
+.scroll-anim.fade-in-left {
+  transform: translateX(-50px);
+}
+
+/* Effect 3: Zoom In */
+.scroll-anim.zoom-in {
+  transform: scale(0.85);
+}
+
+/* Active State (Scroll කරලා ඒ ස්ථානයට ආ පසු ක්‍රියාත්මක වේ) */
+.scroll-anim.appear {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
+
+
+
+/*payment box*/
+/* Smooth Scrolling Effect */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Container Styling */
+.online-class-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 10px;
+    font-family: Arial, sans-serif;
+}
+
+/* Card Design */
+.teacher-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    padding: 25px 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Teacher Image Styling */
+.teacher-photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #007bff;
+    margin-bottom: 15px;
+}
+
+.teacher-card h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #333333;
+}
+
+/* Buttons Alignment */
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base Button Style */
+.btn {
+    flex: 1;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.1s;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* Red Button - Register */
+.btn-register {
+    background-color: #dc3545;
+}
+
+.btn-register:hover {
+    background-color: #c82333;
+}
+
+/* Green Button - Payment */
+.btn-payment {
+    background-color: #28a745;
+}
+
+.btn-payment:hover {
+    background-color: #218838;
+}
+
+/* POPUP MODAL STYLING */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 9999; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.65); 
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* Modal Content Box */
+.modal-content {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 450px;
+    width: 100%;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    animation: popupAnim 0.3s ease-out;
+    box-sizing: border-box;
+}
+
+@keyframes popupAnim {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Close Button (X) */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #777777;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #000000;
+}
+
+.payment-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+/* Responsive tweaks for very small screens */
+@media (max-width: 360px) {
+    .button-group {
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+    }
+}
+
+
+/*memory*/
+/* Memories Gallery Section */
+.memories-section {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.memories-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Gallery Grid Layout (PC Setup) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  height: 240px;
+  background: #111111;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+/* First Photo: Featured Large Box */
+.gallery-item.item-large {
+  grid-column: span 2;
+  grid-row: span 2;
+  height: 496px;
+}
+
+/* Image Hover Zoom Effect */
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover {
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Text Overlay on Hover */
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 768px) {
+  .memories-section {
+    padding: 50px 12px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .gallery-item {
+    height: 160px;
+    border-radius: 10px;
+  }
+
+  /* Mobile එකේදී ප්‍රධාන Photo එක උඩින්ම පළල්ව පෙනෙන පරිදි */
+  .gallery-item.item-large {
+    grid-column: span 2;
+    grid-row: span 1;
+    height: 210px;
+  }
+
+  .gallery-overlay {
+    opacity: 1; /* Touch screens සඳහා නිතරම text එක පෙනෙන පරිදි */
+    font-size: 0.78rem;
+    padding: 10px;
+  }
+}
+
+
+
+/*rsvp*/
+/* පෝරමය සඳහා සැකසුම් (Form Section Styles) */
+.rsvp-section {
+    padding: 60px 20px;
+    background-color: #f0f4f8;
+    font-family: 'A-FMBinara', 'Abhaya Libre', sans-serif;
+}
+
+.form-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.rsvp-section .section-title {
+    text-align: center;
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 16px;
+    color: #34495e;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ccd1d9;
+    border-radius: 8px;
+    box-sizing: border-box; /* පෝරමය එළියට පනින්නේ නැති වෙන්න */
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+.input-group input:focus, 
+.input-group select:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: #e74c3c;
+    color: #ffffff;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background-color: #c0392b;
+}
+
+/* ජංගම දුරකථන සඳහා (Mobile Responsive) */
+@media screen and (max-width: 768px) {
+    .form-wrapper {
+        padding: 25px 20px;
+    }
+    .rsvp-section .section-title {
+        font-size: 20px;
+    }
+}
+
+
+/* Contact Section Styles */
+.contact-section {
+    padding: 60px 20px;
+    background-color: #ffffff;
+    font-family: 'A-FMBinara', 'Abhaya Libre', sans-serif;
+}
+
+.contact-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #f8f9fa;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-top: 5px solid #25D366; /* WhatsApp කොළ පාට */
+}
+
+.contact-box .section-title {
+    font-size: 26px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.contact-description {
+    font-size: 16px;
+    color: #555555;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* සාමාන්‍ය විස්තර (Phone & Email) */
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    font-size: 18px;
+    color: #34495e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.contact-icon {
+    font-size: 20px;
+}
+
+/* WhatsApp බොත්තම */
+.whatsapp-container {
+    margin-top: 20px;
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #25D366; /* Official WhatsApp Color */
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:hover {
+    background-color: #1ebe57;
+    transform: translateY(-3px);
+}
+
+.wa-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* ජංගම දුරකථන සඳහා (Mobile Responsive) */
+@media screen and (max-width: 768px) {
+    .contact-box {
+        padding: 30px 20px;
+    }
+    
+    .contact-box .section-title {
+        font-size: 22px;
+    }
+
+    .whatsapp-btn {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+}
+.divider-line {
+    border-top: 1px solid #ffffff; /* සුදු පාට ඉර */
+    margin: 12px 0;                 /* උඩින් සහ යටින් ඉඩ (Gap) */
+    opacity: 0.6;                   /* ලස්සනට පෙනෙන්න පොඩි opacity එකක් (ඕන නැත්නම් මේ පේලිය අයින් කරන්න) */
+}
+
+
+
+/*profile poto*/
+/* Teacher Profile Section */
+.teacher-profile-section {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.teacher-profile-container {
+  max-width: 1000px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+}
+
+/* Gold Gradient Border Frame */
+.teacher-img-wrapper {
+  position: relative;
+  width: 320px;
+  height: 380px;
+  border-radius: 20px;
+  padding: 6px; /* Gold Border එකේ මහත */
+  background: linear-gradient(135deg, #ffffff 0%, #ffd700 50%, #d4af37 100%); /* Gold Gradient */
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35); /* Subtle Gold Glow */
+  flex-shrink: 0;
+}
+
+.teacher-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  background-color: #111111;
+  display: block;
+}
+
+/* Details Section Styling */
+.teacher-details {
+  max-width: 500px;
+  text-align: left;
+}
+
+.teacher-details .sub-tag {
+  color: #d4af37;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.teacher-name {
+  font-size: 2.2rem;
+  color: #ffffff;
+  margin: 10px 0 15px 0;
+  font-weight: 800;
+}
+
+.teacher-bio {
+  font-size: 1rem;
+  color: #cccccc;
+  line-height: 1.7;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .teacher-profile-section {
+    padding: 50px 15px;
+  }
+
+  .teacher-profile-container {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .teacher-details {
+    text-align: center;
+  }
+
+  .teacher-img-wrapper {
+    width: 250px;
+    height: 300px;
+  }
+
+  .teacher-name {
+    font-size: 1.8rem;
+  }
+
+  .teacher-bio {
+    font-size: 0.92rem;
+  }
+}
+
+
+
+/*rejister form*/
+/* Registration Section Styling */
+.registration-section {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.registration-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Card Container */
+.reg-card {
+  background: radial-gradient(circle at top, #1a1a1a 0%, #0d0d0d 100%);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 20px;
+  padding: 50px 30px;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.reg-title {
+  font-size: 2rem;
+  color: #ffffff;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.reg-description {
+  font-size: 1rem;
+  color: #cccccc;
+  max-width: 650px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* Gold Gradient Registration Button */
+.reg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+  color: #000000;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.reg-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, #ffffff 0%, #ffd700 100%);
+}
+
+.reg-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.reg-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .registration-section {
+    padding: 50px 15px;
+  }
+
+  .reg-card {
+    padding: 30px 18px;
+    border-radius: 16px;
+  }
+
+  .reg-title {
+    font-size: 1.4rem;
+  }
+
+  .reg-description {
+    font-size: 0.9rem;
+  }
+
+  .reg-btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+
+
+/*about teacher*/
+/* About Teacher Section Styles */
+.about-teacher-section {
+  background-color: #121212;
+  color: #ffffff;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ats-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Image Column Styles */
+.ats-image-box {
+  position: relative;
+  max-width: 380px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.ats-img-wrapper {
+  width: 100%;
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #ff7300;
+  box-shadow: 0 10px 30px rgba(255, 71, 87, 0.2);
+  background-color: #1e1e1e;
+}
+
+.ats-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ats-experience-badge {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  background-color: #ff7300;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.ats-experience-badge span {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ats-experience-badge small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Content Column Styles */
+.ats-content-box {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.ats-badge {
+  background-color: #ff7300;
+  color: #fff;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ats-content-box h2 {
+  font-size: 32px;
+  margin: 15px 0 5px 0;
+  color: #ffffff;
+}
+
+.ats-qual {
+  font-size: 16px;
+  color: #ff7300;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ats-brand {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.ats-bio {
+  font-size: 15px;
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.ats-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+.ats-feat-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #262626;
+  padding: 12px 18px;
+  border-radius: 10px;
+}
+
+.ats-icon {
+  font-size: 22px;
+}
+
+.ats-feat-item h4 {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.ats-feat-item p {
+  margin: 2px 0 0 0;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Tablet & Desktop Responsive Layout */
+@media (min-width: 900px) {
+  .ats-grid {
+    grid-template-columns: 1fr 1.3fr;
+    gap: 50px;
+  }
+  
+  .ats-features {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .ats-content-box {
+    padding: 22px;
+  }
+  
+  .ats-content-box h2 {
+    font-size: 26px;
+  }
+  
+  .ats-img-wrapper {
+    height: 350px;
+  }
+}
+
+
+
+/* Chemical Reaction Test Styles */
+.sodium-exp-section {
+  background-color: #0b0f19;
+  color: #ffffff;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.exp-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.exp-badge {
+  background-color: #ff9f43;
+  color: #000;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.exp-header h2 {
+  font-size: 26px;
+  margin-top: 15px;
+  color: #ffffff;
+}
+
+.exp-header p {
+  font-size: 14px;
+  color: #94a3b8;
+  margin-top: 5px;
+}
+
+.lab-beaker-card {
+  background: #1e293b;
+  border-radius: 20px;
+  padding: 40px 20px;
+  margin-top: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 1px solid #334155;
+}
+
+.beaker-stage {
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+  margin-bottom: 30px;
+}
+
+/* Beaker Container */
+.beaker {
+  width: 150px;
+  height: 190px;
+  border: 4px solid rgba(255, 255, 255, 0.7);
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.water-fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 65%;
+  background: rgba(56, 189, 248, 0.4);
+  border-top: 2px solid #38bdf8;
+}
+
+/* Sodium Piece */
+.sodium-piece {
+  width: 26px;
+  height: 26px;
+  background-color: #cbd5e1;
+  border-radius: 4px;
+  color: #000;
+  font-weight: bold;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -30px;
+  left: calc(50% - 13px);
+  transition: top 1s ease-in;
+  z-index: 5;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.sodium-piece.drop {
+  top: 90px;
+}
+
+/* Explosion Effect */
+.explosion-effect {
+  position: absolute;
+  top: 70px;
+  left: calc(50% - 45px);
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff4757;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.explosion-effect.active {
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+.exp-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.exp-btn {
+  background-color: #ff7300;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.exp-btn.reset {
+  background-color: #475569;
+}
+
+.exp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 169, 71, 0.4);
+}
+
+.exp-status {
+  font-family: monospace;
+  color: #38bdf8;
+  font-size: 14px;
+  background-color: #0f172a;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  display: inline-block;
+}
+
+
+
+/* Timetable Section Styles */
+.timetable-section {
+  background-color: #0b0f19;
+  color: #ffffff;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.tt-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tt-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.tt-badge {
+  background-color: #38bdf8;
+  color: #000;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.tt-header h2 {
+  font-size: 30px;
+  margin-top: 12px;
+  color: #ffffff;
+}
+
+.tt-header p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Tab Buttons Area */
+.tt-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.tt-tab-btn {
+  background-color: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tt-tab-btn.active, .tt-tab-btn:hover {
+  background-color: #ff7300;
+  color: #ffffff;
+  border-color: #ff7300;
+  box-shadow: 0 4px 15px rgba(255, 160, 71, 0.4);
+}
+
+/* Schedule Cards Grid */
+.tt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.tt-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 22px;
+  transition: all 0.3s ease;
+}
+
+.tt-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff7300;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.tt-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.tt-grade {
+  background-color: #0f172a;
+  color: #ff7300;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #ff7300;
+}
+
+.tt-medium-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.tt-medium-badge.en {
+  background-color: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}
+
+.tt-medium-badge.si {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.tt-card h3 {
+  font-size: 18px;
+  color: #fff;
+  margin: 0 0 8px 0;
+}
+
+.tt-location {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 12px;
+}
+
+.tt-time-info {
+  background-color: #121212;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #dfecf3;
+  font-weight: 600;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 600px) {
+  .tt-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tt-tab-btn {
+    width: 100%;
+  }
+}
+
+
+/* Timetable Section Styles */
+.timetable-section {
+  background-color: #0b0f19;
+  color: #ffffff;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.tt-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tt-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.tt-badge {
+  background-color: #38bdf8;
+  color: #000;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.tt-header h2 {
+  font-size: 30px;
+  margin-top: 12px;
+  color: #ffffff;
+}
+
+.tt-header p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Tab Buttons Area */
+.tt-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.tt-tab-btn {
+  background-color: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tt-tab-btn.active, .tt-tab-btn:hover {
+  background-color: #ff7300;
+  color: #ffffff;
+  border-color: #ff7300;
+  box-shadow: 0 4px 15px rgba(255, 175, 71, 0.4);
+}
+
+/* Schedule Cards Grid */
+.tt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.tt-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 22px;
+  transition: all 0.3s ease;
+}
+
+.tt-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff7300;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.tt-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.tt-grade {
+  background-color: #0f172a;
+  color: #ff7300;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #ff7300;
+}
+
+.tt-medium-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.tt-medium-badge.en {
+  background-color: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}
+
+.tt-medium-badge.si {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.tt-card h3 {
+  font-size: 19px;
+  color: #fff;
+  margin: 0 0 4px 0;
+}
+
+.tt-location {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 15px;
+}
+
+.tt-class-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tt-time-info {
+  background-color: #121212;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #cbd5e1;
+  border: 1px solid #262626;
+}
+
+.tt-time-info strong {
+  color: #ff7300;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 600px) {
+  .tt-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tt-tab-btn {
+    width: 100%;
+  }
+}
+
+
+/* Registration Section Styles */
+.reg-section {
+  background-color: #0b0f19; /* Black / Deep Dark Theme */
+  color: #ffffff;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.reg-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.reg-card {
+  background-color: #1e1e1e; /* Dark Card Background */
+  border: 2px solid #ff9f43; /* Orange Accent Border */
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(255, 159, 67, 0.15);
+}
+
+.reg-badge {
+  background-color: #ff9f43; /* Orange Badge */
+  color: #000;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.reg-card h2 {
+  font-size: 26px;
+  color: #ffffff; /* White */
+  margin-bottom: 8px;
+}
+
+.reg-desc {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  background-color: #121212; /* Black Input Background */
+  border: 1px solid #334155;
+  border-radius: 10px;
+  color: #ffffff; /* White Text */
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #ff9f43; /* Orange Focus Border */
+  box-shadow: 0 0 8px rgba(255, 159, 67, 0.3);
+}
+
+.form-group select option {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* WhatsApp Submit Button (Green Theme) */
+.whatsapp-submit-btn {
+  width: 100%;
+  background-color: #25d366; /* WhatsApp Green */
+  color: #ffffff; /* White Text */
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+  margin-top: 10px;
+}
+
+.whatsapp-submit-btn:hover {
+  background-color: #20ba5a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .reg-card {
+    padding: 25px 18px;
+  }
+  
+  .reg-card h2 {
+    font-size: 22px;
+  }
+}
+
+
+/*footer*/
+/* Footer Styles */
+.site-footer {
+  background-color: #0b0f19; /* Deep Black/Dark Theme */
+  color: #ffffff;
+  padding: 40px 20px 20px 20px;
+  border-top: 2px solid #1e293b;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-info h3 {
+  font-size: 22px;
+  color: #ff9f43; /* Orange Accent */
+  margin-bottom: 5px;
+}
+
+.footer-info p {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* Social Media Icons Styling */
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background-color: #1e1e1e; /* Dark Box Background */
+  color: #ffffff; /* White Icon Color */
+  border-radius: 50%;
+  border: 1px solid #334155;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+/* Hover Effects with Brand Colors (Orange, Green, etc.) */
+.social-icon.youtube:hover {
+  background-color: #ff0000;
+  border-color: #ff0000;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+}
+
+.social-icon.tiktok:hover {
+  background-color: #000000;
+  border-color: #ff0050;
+  color: #ff0050;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 0, 80, 0.4);
+}
+
+.social-icon.whatsapp:hover {
+  background-color: #25d366; /* Green Accent */
+  border-color: #25d366;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+}
+
+.footer-bottom {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #1e293b;
+  font-size: 13px;
+  color: #64748b;
+}
+
+
+
+/* % AB */
+.achievement-section {
+    padding: 80px 20px;
+    background: #090d16;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    text-align: center;
+}
+
+.achievement-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.achievement-badge {
+    background: rgba(249, 115, 22, 0.2);
+    color: #f97316; /* Orange Accent */
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.achievement-header h2 {
+    font-size: 2.4rem;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.achievement-header p {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+/* Stat Box Styling */
+.stat-box {
+    background: #1e293b;
+    border-radius: 20px;
+    padding: 45px 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    border: 2px solid rgba(249, 115, 22, 0.3);
+    display: inline-block;
+    min-width: 320px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    border-color: #f97316;
+}
+
+.stat-number {
+    font-size: 5rem;
+    font-weight: 800;
+    color: #f97316; /* Orange Counter Number */
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1.25rem;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .achievement-header h2 {
+        font-size: 1.9rem;
+    }
+    .stat-number {
+        font-size: 4rem;
+    }
+    .stat-box {
+        min-width: 100%;
+        padding: 30px 20px;
+    }
+}
+
+
+/*time table*/
+.ug-tt-section {
+  --ug-bg: #0b0b0e;
+  --ug-card-bg: #141419;
+  --ug-card-border: rgba(245, 196, 81, 0.22);
+  --ug-gold: #f5c451;
+  --ug-orange: #ff7a1a;
+  --ug-white: #ffffff;
+  --ug-muted: #b5b5c0;
+
+  background-color: var(--ug-bg);
+  color: var(--ug-white);
+  padding: 64px 20px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.ug-tt-section *,
+.ug-tt-section *::before,
+.ug-tt-section *::after {
+  box-sizing: border-box;
+}
+
+.ug-tt-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.ug-tt-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.ug-tt-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ug-gold);
+  background: rgba(245, 196, 81, 0.1);
+  border: 1px solid rgba(245, 196, 81, 0.35);
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.ug-tt-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--ug-white), var(--ug-gold), var(--ug-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ug-tt-subtitle {
+  margin: 0;
+  color: var(--ug-muted);
+  font-size: 0.98rem;
+}
+
+/* Tabs */
+.ug-tt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.ug-tt-tab {
+  appearance: none;
+  background: var(--ug-card-bg);
+  color: var(--ug-white);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ug-tt-tab:hover {
+  border-color: var(--ug-gold);
+  color: var(--ug-gold);
+}
+
+.ug-tt-tab.active {
+  background: linear-gradient(135deg, var(--ug-gold), var(--ug-orange));
+  color: #0b0b0e;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(255, 122, 26, 0.28);
+}
+
+/* Panels & Cards */
+.ug-tt-panel {
+  display: none;
+  animation: ugFadeIn 0.3s ease;
+}
+
+.ug-tt-panel.active {
+  display: block;
+}
+
+@keyframes ugFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ug-tt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.ug-tt-card {
+  background: var(--ug-card-bg);
+  border: 1px solid var(--ug-card-border);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ug-tt-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ug-gold), var(--ug-orange));
+}
+
+.ug-tt-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ug-orange);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.ug-tt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ug-tt-batch {
+  background: rgba(255, 122, 26, 0.16);
+  color: var(--ug-orange);
+  border: 1px solid rgba(255, 122, 26, 0.4);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.ug-tt-type {
+  color: var(--ug-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ug-tt-subject {
+  margin: 0 0 16px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ug-white);
+}
+
+.ug-tt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 14px;
+}
+
+.ug-tt-row {
+  font-size: 0.92rem;
+  color: var(--ug-muted);
+}
+
+.ug-tt-row strong {
+  color: var(--ug-gold);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+@media (max-width: 600px) {
+  .ug-tt-section {
+    padding: 48px 16px;
+  }
+
+  .ug-tt-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ug-tt-tab {
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+}
+
+
+/*poto scrool*/
+.ug-flyer-section {
+  --ug-white-bg: #ffffff;
+  --ug-surface: #f8f9fb;
+  --ug-border: #e5e7eb;
+  --ug-text-dark: #111827;
+  --ug-text-muted: #6b7280;
+  --ug-gold: #e5a922;
+  --ug-orange: #ff7a1a;
+
+  background-color: var(--ug-white-bg);
+  color: var(--ug-text-dark);
+  padding: 60px 16px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.ug-flyer-section *,
+.ug-flyer-section *::before,
+.ug-flyer-section *::after {
+  box-sizing: border-box;
+}
+
+.ug-flyer-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ug-flyer-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.ug-flyer-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #b45309;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.ug-flyer-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3.5vw, 2.15rem);
+  font-weight: 800;
+  color: var(--ug-text-dark);
+}
+
+.ug-flyer-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ug-text-muted);
+}
+
+.ug-flyer-wrapper {
+  position: relative;
+}
+
+/* Horizontal Scroll Container — Shows 1 Card at a time */
+.ug-flyer-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 16px;
+  padding: 8px 4px 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+
+.ug-flyer-track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Each Card takes 100% of container width so 1 image shows first */
+.ug-flyer-card {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  background: var(--ug-surface);
+  border: 1px solid var(--ug-border);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ug-flyer-img-box {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ug-flyer-img-box img {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Navigation Buttons */
+.ug-flyer-nav {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--ug-border);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ug-text-dark);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}
+
+.ug-flyer-nav:hover {
+  background: linear-gradient(135deg, var(--ug-gold), var(--ug-orange));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.ug-flyer-prev {
+  left: -18px;
+}
+
+.ug-flyer-next {
+  right: -18px;
+}
+
+/* Dots */
+.ug-flyer-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ug-flyer-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: #d1d5db;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ug-flyer-dot.active {
+  width: 26px;
+  background: linear-gradient(90deg, var(--ug-gold), var(--ug-orange));
+}
+
+/* Mobile Adjustments */
+@media (max-width: 720px) {
+  .ug-flyer-section {
+    padding: 44px 14px;
+  }
+
+  /* Peek next card slightly on mobile so users know it's scrollable */
+  .ug-flyer-card {
+    flex: 0 0 92%;
+    width: 92%;
+  }
+
+  .ug-flyer-nav {
+    display: none;
+  }
+}
+
+
+/*time table*/
+/* Isolated Class Schedule Section */
+.ha-class-section {
+  --ha-white: #ffffff;
+  --ha-orange: #ff6b00;
+  --ha-gold: #ffd700;
+  --ha-card-bg: rgba(255, 255, 255, 0.04);
+  --ha-border: rgba(255, 215, 0, 0.2);
+
+  padding: 60px 20px;
+  font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+  color: var(--ha-white);
+  box-sizing: border-box;
+}
+
+.ha-class-section *,
+.ha-class-section *::before,
+.ha-class-section *::after {
+  box-sizing: border-box;
+}
+
+.ha-class-container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Header */
+.ha-class-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.ha-class-badge {
+  display: inline-block;
+  background: rgba(255, 107, 0, 0.15);
+  color: var(--ha-gold);
+  border: 1px solid var(--ha-orange);
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.ha-class-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ha-white);
+  margin: 0 0 8px 0;
+}
+
+.ha-class-title span {
+  background: linear-gradient(90deg, var(--ha-orange), var(--ha-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ha-class-subtitle {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Tab Buttons */
+.ha-class-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.ha-class-tab-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ha-white);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 13px 26px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.ha-class-tab-btn:hover {
+  border-color: var(--ha-gold);
+  color: var(--ha-gold);
+}
+
+.ha-class-tab-btn.active {
+  background: linear-gradient(135deg, var(--ha-orange), #e05200);
+  border-color: var(--ha-gold);
+  color: var(--ha-white);
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.35);
+}
+
+/* Tab Content Animation */
+.ha-class-content {
+  display: none;
+  animation: haFadeIn 0.35s ease;
+}
+
+.ha-class-content.active {
+  display: block;
+}
+
+@keyframes haFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cards Grid */
+.ha-class-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.ha-class-card {
+  background: var(--ha-card-bg);
+  border: 1px solid var(--ha-border);
+  border-radius: 16px;
+  padding: 26px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ha-class-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ha-orange);
+}
+
+.ha-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+}
+
+.ha-year-tag {
+  background: linear-gradient(90deg, var(--ha-orange), var(--ha-gold));
+  color: #111111;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.ha-medium-tag {
+  font-size: 0.8rem;
+  color: var(--ha-gold);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.ha-card-heading {
+  font-size: 1.25rem;
+  color: var(--ha-white);
+  margin: 0 0 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Schedule List */
+.ha-schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ha-schedule-list li {
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid var(--ha-orange);
+  padding: 12px 15px;
+  border-radius: 0 10px 10px 0;
+}
+
+.ha-type {
+  color: var(--ha-gold);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.ha-datetime {
+  color: var(--ha-white);
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .ha-class-section {
+    padding: 40px 15px;
+  }
+
+  .ha-class-title {
+    font-size: 1.65rem;
+  }
+
+  .ha-class-tabs {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ha-class-tab-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+  }
+
+  .ha-class-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ha-class-card {
+    padding: 20px;
+  }
+}
+
+/*yt video*/
+/* Isolated White Theme YouTube Showcase Section */
+.ha-yt-showcase-section {
+  --ha-bg: #ffffff;
+  --ha-surface: #f8fafc;
+  --ha-text-main: #0f172a;
+  --ha-text-muted: #475569;
+  --ha-accent: #ea580c;       /* Vibrant Orange */
+  --ha-accent-light: #fff7ed;
+  --ha-gold: #d97706;
+  --ha-border: #e2e8f0;
+
+  background-color: var(--ha-bg);
+  color: var(--ha-text-main);
+  padding: 65px 20px;
+  font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
+.ha-yt-showcase-section *,
+.ha-yt-showcase-section *::before,
+.ha-yt-showcase-section *::after {
+  box-sizing: border-box;
+}
+
+.ha-yt-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+.ha-yt-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ha-yt-badge {
+  display: inline-block;
+  background-color: var(--ha-accent-light);
+  color: var(--ha-accent);
+  border: 1px solid rgba(234, 88, 12, 0.25);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ha-yt-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--ha-text-main);
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.ha-yt-title span {
+  color: var(--ha-accent);
+}
+
+.ha-yt-subtitle {
+  color: var(--ha-text-muted);
+  font-size: 1rem;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Main Card Layout */
+.ha-yt-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+  align-items: center;
+}
+
+/* Video Wrapper (16:9 Aspect Ratio) */
+.ha-yt-video-col {
+  width: 100%;
+  background: #000000;
+}
+
+.ha-yt-player-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 Ratio */
+  background-color: #0f172a;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.ha-yt-thumbnail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ha-yt-player-wrapper:hover .ha-yt-thumbnail {
+  transform: scale(1.04);
+}
+
+.ha-yt-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 60%, rgba(0, 0, 0, 0.25) 100%);
+  transition: background 0.3s ease;
+}
+
+.ha-yt-player-wrapper:hover .ha-yt-overlay {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Custom Play Button */
+.ha-yt-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--ha-accent);
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 8px 25px rgba(234, 88, 12, 0.5);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.ha-yt-player-wrapper:hover .ha-yt-play-btn {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #c2410c;
+}
+
+.ha-yt-play-icon {
+  width: 30px;
+  height: 30px;
+  margin-left: 3px;
+}
+
+.ha-yt-play-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  opacity: 0.75;
+  animation: haYtPulse 1.8s infinite;
+}
+
+@keyframes haYtPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+.ha-yt-duration-tag {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  z-index: 2;
+  backdrop-filter: blur(4px);
+}
+
+/* Active Iframe */
+.ha-yt-player-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 5;
+}
+
+/* Info Column */
+.ha-yt-info-col {
+  padding: 34px 32px;
+}
+
+.ha-yt-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 6px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.ha-yt-student-name {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--ha-text-main);
+  margin: 0 0 6px 0;
+}
+
+.ha-yt-result-highlight {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ha-gold);
+  margin: 0 0 16px 0;
+}
+
+.ha-yt-result-highlight span {
+  background: #fffbeb;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #fde68a;
+}
+
+.ha-yt-description {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ha-text-muted);
+  margin: 0 0 22px 0;
+}
+
+.ha-yt-meta-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-yt-meta-item {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ha-text-main);
+  background: #ffffff;
+  border: 1px solid var(--ha-border);
+  padding: 5px 11px;
+  border-radius: 6px;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 900px) {
+  .ha-yt-card {
+    grid-template-columns: 1fr;
+  }
+
+  .ha-yt-info-col {
+    padding: 26px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ha-yt-showcase-section {
+    padding: 45px 15px;
+  }
+
+  .ha-yt-title {
+    font-size: 1.6rem;
+  }
+
+  .ha-yt-student-name {
+    font-size: 1.4rem;
+  }
+
+  .ha-yt-play-btn {
+    width: 58px;
+    height: 58px;
+  }
+
+  .ha-yt-play-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+
+/*poto scrool*/
+.sc-section {
+    width: 100%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 15px;
+    box-sizing: border-box;
+}
+
+.sc-header {
+    text-align: center;
+    margin-bottom: 25px;
+    max-width: 650px;
+}
+
+.sc-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #ea580c;
+    background-color: #fff7ed;
+    border: 1px solid #fdba74;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.sc-title {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+.sc-divider {
+    width: 75px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f97316, #eab308);
+}
+
+.sc-slider-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+}
+
+.sc-comments-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    width: 100%;
+    gap: 20px;
+    padding: 15px 5px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sc-comments-container::-webkit-scrollbar {
+    display: none;
+}
+
+.sc-comment-card {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    background-color: #ffffff;
+    border-radius: 16px;
+    border: 2px solid #f59e0b; /* Gold border */
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.12); /* Soft orange-gold shadow */
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.sc-comment-card img {
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+}
+
+.sc-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #ffffff;
+    color: #ea580c; /* Orange arrow */
+    border: 2px solid #eab308; /* Gold border */
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.sc-nav-btn:hover {
+    background: linear-gradient(135deg, #f97316, #eab308);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.sc-prev-btn {
+    left: -15px;
+}
+
+.sc-next-btn {
+    right: -15px;
+}
+
+.sc-counter {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #9a3412;
+    background-color: #fffbeb;
+    border: 1px solid #facc15;
+    padding: 6px 18px;
+    border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+    .sc-title {
+        font-size: 1.35rem;
+    }
+    .sc-prev-btn { left: 5px; }
+    .sc-next-btn { right: 5px; }
+}
+
+
+
+/*hima vetena*/
+/* හිම වැටෙන ප්‍රධාන div එක */
+.ha-snow-container {
+    position: relative;
+    overflow: hidden; /* div එකෙන් පිටතට හිම පියලි යාම වළක්වයි */
+}
+
+/* හිම පියලි රඳවා තබන ස්ථරය */
+.ha-snow-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* ඇතුළත ඇති buttons/links click කිරීමට බාධා නොකරයි */
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* එක් එක් හිම පියල්ලේ පෙනුම */
+.ha-snowflake {
+    position: absolute;
+    top: -15px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    opacity: 0.85;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    animation: ha-snow-fall linear infinite;
+}
+
+/* හිම පහළට වැටෙන Animation එක */
+@keyframes ha-snow-fall {
+    0% {
+        transform: translateY(-15px) translateX(0px);
+    }
+    50% {
+        transform: translateY(50%) translateX(15px);
+    }
+    100% {
+        transform: translateY(105vh) translateX(-10px);
+    }
+}
+
+
+
+/*payment */
+/* Payment Section Main Container */
+.ha-pay-section {
+    background-color: #0b0c10;
+    color: #ffffff;
+    padding: 72px 20px 60px;
+    font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.ha-pay-section *,
+.ha-pay-section *::before,
+.ha-pay-section *::after {
+    box-sizing: border-box;
+}
+
+.ha-pay-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Santa Hat Styling */
+.ha-santa-hat {
+    position: absolute;
+    top: -46px;
+    left: 24px;
+    z-index: 5;
+    pointer-events: none;
+    transform: rotate(-10deg);
+    filter: drop-shadow(0 6px 14px rgba(249, 115, 22, 0.28));
+}
+
+.ha-santa-hat img,
+.ha-santa-hat svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Header Styles */
+.ha-pay-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 12px;
+}
+
+.ha-pay-badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+}
+
+.ha-pay-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+}
+
+.ha-pay-title span {
+    background: linear-gradient(90deg, #fbbf24, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ha-pay-subtitle {
+    color: #e2e8f0;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Grid Layout */
+.ha-pay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+/* Bank Card */
+.ha-bank-card {
+    background: linear-gradient(145deg, #161822, #101218);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 16px;
+    padding: 26px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ha-bank-card:hover {
+    transform: translateY(-4px);
+    border-color: #f97316;
+    box-shadow: 0 10px 30px rgba(249, 115, 22, 0.16);
+}
+
+.ha-bank-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.ha-bank-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.ha-boc-accent {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.ha-pb-accent {
+    background: rgba(249, 115, 22, 0.15);
+    color: #f97316;
+    border: 1px solid rgba(249, 115, 22, 0.4);
+}
+
+.ha-bank-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.ha-bank-tag {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+/* Account Number Box */
+.ha-acc-box {
+    background-color: #090a0f;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.ha-label {
+    display: block;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+
+.ha-acc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ha-acc-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fbbf24;
+    letter-spacing: 0.8px;
+    word-break: break-all;
+}
+
+/* Copy Button */
+.ha-copy-btn {
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #0b0c10;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.ha-copy-btn:hover {
+    opacity: 0.92;
+}
+
+.ha-copy-btn:active {
+    transform: scale(0.96);
+}
+
+.ha-copy-btn.ha-copied {
+    background: #22c55e;
+    color: #ffffff;
+}
+
+/* Account Holder */
+.ha-holder-box {
+    padding-top: 4px;
+}
+
+.ha-holder-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Delivery Notice Banner */
+.ha-delivery-notice {
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.12), rgba(249, 115, 22, 0.18));
+    border: 1px solid rgba(249, 115, 22, 0.45);
+    border-left: 5px solid #f97316;
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.ha-notice-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #0b0c10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.ha-notice-text strong {
+    display: block;
+    font-size: 17px;
+    color: #fbbf24;
+    margin-bottom: 4px;
+}
+
+.ha-notice-text span {
+    display: block;
+    font-size: 14px;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .ha-pay-section {
+        padding-top: 64px;
+    }
+
+    .ha-santa-hat {
+        top: -42px;
+        left: 10px;
+    }
+
+    .ha-santa-hat svg,
+    .ha-santa-hat img {
+        width: 72px;
+        height: auto;
+    }
+
+    .ha-pay-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ha-pay-title {
+        font-size: 23px;
+    }
+
+    .ha-acc-num {
+        font-size: 18px;
+    }
+
+    .ha-delivery-notice {
+        flex-direction: column;
+        text-align: center;
+        border-left: 1px solid rgba(249, 115, 22, 0.45);
+        border-top: 4px solid #f97316;
+    }
+}
+
+
+/*register form*/
+.ha-reg-wrapper {
+    width: 100%;
+    padding: 40px 16px;
+    background-color: #0b0b0e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    font-family: 'Noto Sans Sinhala', 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  .ha-reg-card {
+    width: 100%;
+    max-width: 460px;
+    background: linear-gradient(145deg, #141419, #1c1c24);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    border-radius: 18px;
+    padding: 30px 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 140, 0, 0.08);
+    box-sizing: border-box;
+  }
+
+  .ha-reg-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .ha-reg-badge {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.12);
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+  }
+
+  .ha-reg-title {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+  }
+
+  .ha-reg-subtitle {
+    color: #b8b8c2;
+    font-size: 13.5px;
+    margin: 0;
+  }
+
+  .ha-reg-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .ha-reg-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ha-reg-label {
+    color: #ffd700;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .ha-reg-input {
+    width: 100%;
+    padding: 13px 15px;
+    background-color: #0e0e12;
+    border: 1px solid #2e2e3a;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .ha-reg-input::placeholder {
+    color: #6b6b7b;
+  }
+
+  .ha-reg-input:focus {
+    border-color: #ff8c00;
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.18);
+  }
+
+  .ha-reg-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd700' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  .ha-reg-select option {
+    background-color: #141419;
+    color: #ffffff;
+  }
+
+  .ha-reg-btn {
+    margin-top: 6px;
+    width: 100%;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+    color: #0b0b0e;
+    font-size: 15.5px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+  }
+
+  .ha-reg-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 140, 0, 0.35);
+  }
+
+  .ha-reg-btn:active {
+    transform: translateY(0);
+  }
+
+  .ha-reg-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (max-width: 480px) {
+    .ha-reg-card {
+      padding: 24px 18px;
+      border-radius: 14px;
+    }
+    .ha-reg-title {
+      font-size: 19px;
+    }
+  }
+
+
+
+  /*malvedi funtion*/
+  .ha-fw-container {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b0b0e;
+  border-radius: 16px;
+  padding: 36px 20px;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+/* Fireworks Background Layer */
+.ha-fw-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Inside elements sit cleanly above the fireworks background */
+.ha-fw-content {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+/* Individual Spark / Malvedi Particle */
+.ha-fw-spark {
+  position: absolute;
+  width: var(--ha-size, 6px);
+  height: var(--ha-size, 6px);
+  border-radius: 50%;
+  background: var(--ha-color, #fbbf24);
+  box-shadow: 0 0 8px var(--ha-color, #fbbf24), 0 0 16px rgba(249, 115, 22, 0.55);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: haSparkBurst var(--ha-duration, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: var(--ha-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Trail tail effect on sparks */
+.ha-fw-spark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ha-color, #fbbf24), transparent);
+  transform: translate(-10%, -50%) rotate(var(--ha-angle, 0deg));
+  opacity: 0.75;
+  border-radius: 999px;
+}
+
+@keyframes haSparkBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(
+      calc(-50% + var(--ha-tx, 40px) * 0.35),
+      calc(-50% + var(--ha-ty, -40px) * 0.35)
+    ) scale(1.15);
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--ha-tx, 60px)),
+      calc(-50% + var(--ha-ty, -60px) + 22px)
+    ) scale(0.25);
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-fw-container {
+    padding: 24px 14px;
+    border-radius: 12px;
+  }
+}
+
+
+/*group link*/
+.sa-pg-section {
+  background: radial-gradient(circle at top, #1f1408 0%, #0b0b0b 65%, #070707 100%);
+  color: #ffffff;
+  padding: 80px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  border-top: 1px solid rgba(245, 200, 76, 0.25);
+}
+
+.sa-pg-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.sa-pg-tag {
+  display: block;
+  text-align: center;
+  color: #f5c84c;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.sa-pg-heading {
+  text-align: center;
+  font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+  line-height: 1.25;
+}
+
+.sa-pg-heading span {
+  background: linear-gradient(90deg, #ff6b00 0%, #f5c84c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sa-pg-subtext {
+  text-align: center;
+  color: #e6e6e6;
+  font-size: 0.96rem;
+  margin: 0 auto 22px auto;
+  max-width: 680px;
+  line-height: 1.65;
+}
+
+.sa-pg-venues {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.sa-pg-venue-pill {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.16) 0%, rgba(245, 200, 76, 0.12) 100%);
+  border: 1px solid rgba(245, 200, 76, 0.45);
+  color: #f5c84c;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 999px;
+}
+
+.sa-pg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.sa-pg-card {
+  background: linear-gradient(155deg, #18140f 0%, #0d0d0d 100%);
+  border: 1px solid rgba(245, 200, 76, 0.32);
+  border-top: 4px solid #ff6b00;
+  border-radius: 20px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sa-pg-card:hover {
+  transform: translateY(-4px);
+  border-color: #f5c84c;
+}
+
+.sa-pg-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(245, 200, 76, 0.14);
+  color: #f5c84c;
+  border: 1px solid rgba(245, 200, 76, 0.4);
+}
+
+.sa-pg-title {
+  margin: 2px 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ff8529;
+  line-height: 1.35;
+}
+
+.sa-pg-desc {
+  margin: 0 0 10px 0;
+  font-size: 0.92rem;
+  color: #f2f2f2;
+  line-height: 1.6;
+}
+
+.sa-pg-btn {
+  margin-top: auto;
+  width: 100%;
+  background-color: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 12px 18px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-sizing: border-box;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sa-pg-btn:hover {
+  background-color: #1eb858;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(37, 211, 102, 0.34);
+}
+
+.sa-pg-icon {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .sa-pg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (min-width: 980px) {
+  .sa-pg-section {
+    padding: 95px 30px;
+  }
+
+  .sa-pg-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+}
+
+
+/*lms link*/
+.sa-lms-acc-section {
+  background: radial-gradient(circle at top, #1b140a 0%, #0b0b0b 70%);
+  color: #ffffff;
+  padding: 64px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  border-top: 1px solid rgba(245, 200, 76, 0.25);
+  border-bottom: 1px solid rgba(255, 107, 0, 0.25);
+}
+
+.sa-lms-acc-container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: linear-gradient(155deg, #171410 0%, #0e0e0e 100%);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-top: 4px solid #ff6b00;
+  border-radius: 20px;
+  padding: 34px 24px;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.sa-lms-acc-tag {
+  display: inline-block;
+  color: #f5c84c;
+  background: rgba(245, 200, 76, 0.12);
+  border: 1px solid rgba(245, 200, 76, 0.38);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.sa-lms-acc-heading {
+  margin: 0 0 10px 0;
+  font-size: clamp(1.55rem, 4.5vw, 2.2rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.sa-lms-acc-heading span {
+  color: #f5c84c;
+}
+
+.sa-lms-acc-subtext {
+  margin: 0 auto 24px auto;
+  max-width: 540px;
+  color: #d6d6d6;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.sa-lms-acc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ff6b00;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 13px 26px;
+  border-radius: 12px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sa-lms-acc-btn:hover {
+  background-color: #ff7f24;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.32);
+}
+
+/*student poto*/
+.sa-stu-section {
+  background-color: #ffffff;
+  color: #111111;
+  padding: 72px 20px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  border-top: 1px solid rgba(255, 107, 0, 0.22);
+}
+
+.sa-stu-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.sa-stu-tag {
+  display: inline-block;
+  color: #ff6b00;
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.32);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sa-stu-heading {
+  margin: 0 0 8px 0;
+  font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+  font-weight: 800;
+  color: #111111;
+}
+
+.sa-stu-heading span {
+  color: #ff6b00;
+}
+
+.sa-stu-subtext {
+  margin: 0 0 26px 0;
+  color: #222222;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.sa-stu-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 6px 4px 16px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sa-stu-track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.sa-stu-track::-webkit-scrollbar-thumb {
+  background: #ff6b00;
+  border-radius: 999px;
+}
+
+.sa-stu-track::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 999px;
+}
+
+.sa-stu-card {
+  flex: 0 0 270px;
+  scroll-snap-align: start;
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  border-top: 4px solid #ff6b00;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.sa-stu-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+.sa-stu-name {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #111111;
+}
+
+.sa-stu-result {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ff6b00;
+}
+
+.sa-stu-uni {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+@media (min-width: 768px) {
+  .sa-stu-card {
+    flex: 0 0 300px;
+  }
+}
+
+
+
+/*  time */
+.vm-tt-section {
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: 72px 16px;
+  font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+  border-top: 1px solid rgba(255, 107, 0, 0.25);
+}
+
+.vm-tt-container {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.vm-tt-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.vm-tt-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: #181818;
+  border: 1px solid rgba(255, 107, 0, 0.5);
+  color: #ff6b00;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.vm-tt-title {
+  margin: 0 0 8px 0;
+  font-size: clamp(1.7rem, 5vw, 2.45rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.vm-tt-title span {
+  color: #ff6b00;
+}
+
+.vm-tt-lecturer {
+  margin: 0 0 4px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ff6b00;
+}
+
+.vm-tt-role {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.vm-tt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.vm-tt-card {
+  background-color: #131313;
+  border: 1px solid rgba(255, 107, 0, 0.32);
+  border-top: 4px solid #ff6b00;
+  border-radius: 18px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.vm-tt-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vm-tt-grade {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ff6b00;
+}
+
+.vm-tt-time {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.vm-tt-sessions {
+  list-style: none;
+  margin: 0;
+  padding: 12px 14px;
+  background-color: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vm-tt-sessions li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+
+.vm-tt-sessions span {
+  color: #ff6b00;
+  font-weight: 700;
+}
+
+.vm-tt-sessions strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.vm-tt-fees {
+  background-color: #191919;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vm-tt-fees p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.vm-tt-fees span {
+  color: #ffffff;
+}
+
+.vm-tt-fees strong {
+  color: #ff6b00;
+  font-weight: 800;
+}
+
+.vm-tt-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.vm-tt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 11px 14px;
+  border-radius: 11px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vm-tt-btn:hover {
+  transform: translateY(-2px);
+}
+
+.vm-tt-btn-wa {
+  background-color: #ff6b00;
+  color: #ffffff;
+}
+
+.vm-tt-btn-wa:hover {
+  background-color: #ff7e24;
+}
+
+.vm-tt-btn-yt {
+  background-color: #0d0d0d;
+  color: #ffffff;
+  border: 1px solid #ff6b00;
+}
+
+.vm-tt-btn-yt:hover {
+  background-color: rgba(255, 107, 0, 0.16);
+}
+
+@media (min-width: 640px) {
+  .vm-tt-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vm-tt-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .vm-tt-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .vm-tt-card {
+    padding: 24px 20px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <section class="hero-section">
+    
+    <!-- 4 Background Images Slider -->
+    <div class="bg-slider">
+      <div class="slide slide-1"></div>
+      <div class="slide slide-2"></div>
+      <div class="slide slide-3"></div>
+      <div class="slide slide-4"></div>
+    </div>
+
+    <!-- Text එක ලස්සනට පේන්න දාන Dark Overlay එක -->
+    <div class="overlay"></div>
+
+    <!-- එක තැන තියෙන Text සහ Buttons ටික -->  
+    <div class="hero-content">  
+      
+      <div class="brand">
+        <img src="tt1.jpg" alt="Logo" class="logo" data-aos="fade-up" data-aos-duration="1300">
+        <span class="brand-name" data-aos="fade-up" data-aos-duration="1300">LOGIC එක සරලවම </span>
+      </div>
+
+      <h1 class="main-title" data-aos="fade-up" data-aos-durat ion="1500" style="font-size: 25px;">
+        <span class="orange-text" > Maths </span>CLASS
+      </h1> 
+
+      <p class="description" data-aos="fade-up" data-aos-duration="1800" style="font-size: 15px;">
+       වසර ගණනාවක පළපුරුද්ද සමගින් ගණිතය විෂය සිසුන්ට සරලව,පැහැදිලිව සහ ආසාවෙන් ඉගෙන ගත හැකි විෂයක් බවට පත් කරන අපේ ආදරණීය ගුරුතුමිය 
+      </p>
+
+      <div class="btn-group">
+        <a href="#register-form" class="btn btn-primary" data-aos="fade-up" data-aos-duration="2100">Online Class එකට එකතු වෙන්න</a>
+       <a href="#contact" class="btn btn-outline" data-aos="fade-up" data-aos-duration="2300">Whatsapp හරහා සම්බන්ද වන්න</a> 
+      </div>
+
+    </div>
+
+  </section>
+
+<!-- අලුත් අවුරුදු මල්වෙඩි (Fireworks) BG Animation Wrapper -->
+<div class="ha-fw-container" id="haFireworksBox">
+  <!-- මල්වෙඩි sparks වැටෙන background layer එක -->
+  <div class="ha-fw-bg-layer" id="haFireworksBg" aria-hidden="true"></div>
+
+  <!-- මේ div එක ඇතුළේ තියෙන හැම code/element එකක්ම මල්වෙඩි BG එක උඩින් පේනවා -->
+  
+
+
+
+  <!-- About Sahan Ekanayake Sir Section -->
+<section class="about-teacher-section">
+  <div class="ats-container">
+    <div class="ats-grid">
+      
+      <!-- Left Column: Teacher Image -->
+      <div class="ats-image-box scroll-anim fade-up">
+        <div class="ats-img-wrapper">
+          <img src="logo.jpg" alt="mihiran Sir" class="ats-img">
+        </div>
+         <div class="ats-experience-badge scroll-anim fade-up">
+          <span>10+ Years</span> 
+          <small>Experience</small> 
+        </div> 
+      </div> 
+ 
+      <!-- Right Column: Details & Qualifications -->
+      <div class="ats-content-box scroll-anim fade-up">
+        <span class="ats-badge scroll-anim fade-up">About Us</span>
+        <h2 class="scroll-anim fade-up" style="font-size: 20px;">Maths with Vishu</h2>
+       
+        <p class="ats-brand scroll-anim fade-up">LOGIC එක සරලවම </p>
+
+        <p class="ats-bio scroll-anim fade-up">
+           Vishmila Kannangara (Vishu) — ගණිතය හා තොරතුරු තාක්ෂණය පිළිබඳ විශ්වවිද්‍යාල ආචාර්යවරියක් සහ පර්යේෂකවරියකි. <br> <br>
+          <b>  ඉගැන්වීම් හා පර්යේෂණ ක්ෂේත්‍ර -  </b> <br> 
+
+විශ්වවිද්‍යාල ඉගැන්වීම්: ගණිතය හා තොරතුරු තාක්ෂණය <br> <br>
+
+
+O/L ගණිත පන්ති: ගණිතයේ මූලික පදනම (Foundation) මුල සිටම නිවැරදිව ගොඩනැංවීමේ අරමුණින්, ගණිතය ඉගැන්වීමට ඇති දැඩි කැපවීම මත සිසුන්ට මඟ පෙන්වයි.
+
+<br><br>
+විෂය නිර්දේශ: Local Syllabus මෙන්ම Edexcel, Cambridge, සහ IB ජාත්‍යන්තර විෂය නිර්දේශ
+
+<br> <br>
+පර්යේෂණ: සක්‍රීය පර්යේෂකවරියක් ලෙස කටයුතු කරයි.
+        </p>
+
+        <!-- Feature Details Grid -->
+        <div class="ats-features">
+          <div class="ats-feat-item scroll-anim fade-up">
+            <span class="ats-icon"></span>
+            <div>
+              <h4>ප්‍රථම උපාධිය</h4>
+              <p>BSc (Hons) Special Degree in Mathematics – University of Ruhuna <br> </p>
+            </div>
+          </div> 
+
+          <div class="ats-feat-item scroll-anim fade-up">
+            <span class="ats-icon"></span>
+            <div>
+              <h4>දෙවන උපාධිය:</h4>
+              <p> Bachelor of Information Technology (BIT) – University of Colombo</p>
+            </div>
+          </div>
+
+          <div class="ats-feat-item scroll-anim fade-up">
+            <span class="ats-icon"></span>
+            <div>
+              <h4>තෙවන උපාධිය:</h4>
+              <p>MSc in Data Science and Artificial Intelligence – University of Peradeniya </p>
+            </div>
+          </div>
+
+          <div class="ats-feat-item scroll-anim fade-up">
+            <span class="ats-icon"></span>
+            <div>
+              <h4>පශ්චාත් උපාධි පර්යේෂණ:</h4>
+              <p>MPhil in Statistics (Reading) – University of Kelaniya </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</div>
+
+
+
+<section class="ha-yt-showcase-section">
+  <div class="ha-yt-container">
+    
+    <!-- Section Header -->
+    <div class="ha-yt-header scroll-anim fade-up">
+      
+      <h2 class="ha-yt-title">අපේ ගණිතය පන්තියේ <span>උගන්වන ආකාරය</span></h2> <br>
+      
+    </div>
+
+    <!-- Main Showcase Card -->
+    <div class="ha-yt-card" style="margin-top: -40px;">
+      
+      <!-- Left / Top: Video Player Wrapper -->
+      <div class="ha-yt-video-col" >
+        <div class="ha-yt-player-wrapper" data-video-id="6Ir-CXWwoTU">
+          <!-- High-Res Thumbnail (Fallback handled via JS) -->
+          <img 
+            src="https://img.youtube.com/vi/6Ir-CXWwoTU/maxresdefault.jpg" 
+            alt="2027 Revesion Class" 
+            class="ha-yt-thumbnail"
+            loading="lazy"
+          />
+          <div class="ha-yt-overlay"></div>
+          
+          <!-- Custom Play Button -->
+          <button type="button" class="ha-yt-play-btn" aria-label="වීඩියෝව නරඹන්න">
+            <span class="ha-yt-play-pulse"></span>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="ha-yt-play-icon">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+
+          <div class="ha-yt-duration-tag">▶ වීඩියෝව නරඹන්න</div>
+        </div>
+      </div>
+
+       
+
+      <!-- Right / Bottom: Achievement Details -->
+      <!-- <div class="ha-yt-info-col">
+        <div class="ha-yt-rank-pill scroll-anim fade-up">
+          <span class="ha-yt-trophy"></span> කෑගල්ල දිස්ත්‍රික්කයේ 08 වන ස්ථානය
+        </div>
+        
+        <h3 class="ha-yt-student-name scroll-anim fade-up">ශෙහාන් සංගීත්</h3>
+        <p class="ha-yt-result-highlight scroll-anim fade-up">A/L විභාගයෙන් <span>A සාමාර්ථ 3ක්</span> සමඟින් විශිෂ්ට ජයග්‍රහණයක්</p>
+        
+        <p class="ha-yt-description scroll-anim fade-up">
+          කෑගල්ල දිස්ත්‍රික්කයේ 8 වන ස්ථානය හිමිකර ගනිමින් ඉංජිනේරු පීඨයට සුදුසුකම් ලැබූ ශෙහාන් සංගීත් පුතා, Full Papers ලිවීමෙන් කාලය කළමනාකරණය කරගත් ආකාරය සහ Chemistry A සාමාර්ථයක් කරා ගිය ගමන් මග පිළිබඳව දැක්වූ අදහස්.
+        </p>
+
+        <div class="ha-yt-meta-footer scroll-anim fade-up">
+          <span class="ha-yt-meta-item"> Full Paper Class අත්දැකීම්</span>
+          <span class="ha-yt-meta-item"> District Rank 08 - Kegalle</span>
+        </div>
+      </div> -->
+
+    </div>
+
+  </div>
+</section>
+
+
+
+  
+
+<!-- <section class="ha-class-section">
+  <div class="ha-class-container">
+    
+   
+    <div class="ha-class-header scroll-anim fade-up">
+      <span class="ha-class-badge">Online</span>
+      <h2 class="ha-class-title">පන්ති <span>කාලසටහන</span></h2>
+      
+    </div>
+
+  
+    <div class="ha-class-tabs scroll-anim fade-up">
+      <button class="ha-class-tab-btn active" data-target="ha-siplan">
+        <span class="ha-tab-icon"></span> 8/9 වසර
+      </button>
+      <button class="ha-class-tab-btn" data-target="ha-sisip">
+        <span class="ha-tab-icon"></span> 10/11 වසර
+      </button>
+      
+    </div>
+
+    
+    <div class="ha-class-content active" id="ha-siplan">
+      <div class="ha-class-grid">
+        
+     
+        <div class="ha-class-card">
+          <div class="ha-card-top">
+            <span class="ha-year-tag">8 වසර</span>
+            <span class="ha-medium-tag">රු.1200</span> 
+            
+          </div>
+          <h3 class="ha-card-heading">Online Class</h3>
+          <ul class="ha-schedule-list">
+            <li>
+              <div class="ha-type">1 අදියර</div>
+              <div class="ha-datetime">සෑම සෙනසුරාදාම | ප.ව. 4.00 - 6.00</div>
+            </li>
+            <li>
+              <div class="ha-type">2 අදියර</div>
+              <div class="ha-datetime">සෑම ඉරිදාම | ප.ව. 2.00 - 4.00</div>
+            </li>
+           
+          </ul>
+        </div>
+
+      
+        <div class="ha-class-card">
+          <div class="ha-card-top">
+            <span class="ha-year-tag">9 වසර</span>
+           <span class="ha-medium-tag">රු.1300</span> 
+          </div>
+          <h3 class="ha-card-heading">Online Class</h3>
+          <ul class="ha-schedule-list">
+            <li>
+              <div class="ha-type">1 අදියර</div>
+              <div class="ha-datetime">සෑම සිකුරාදාම | ප.ව. 4.00 - 6.00</div>
+            </li>
+            <li>
+              <div class="ha-type">2 අදියර</div>
+              <div class="ha-datetime">සෑම ඉරිදාම | ප.ව. 4.00 - 6.00</div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+   
+ 
+    <div class="ha-class-content" id="ha-sisip">
+      <div class="ha-class-grid">
+        
+       
+        <div class="ha-class-card">
+          <div class="ha-card-top">
+            <span class="ha-year-tag">10 වසර</span>
+           <span class="ha-medium-tag">රු.1500</span> 
+          </div>
+          <h3 class="ha-card-heading">Online Class</h3>
+          <ul class="ha-schedule-list">
+            <li>
+              <div class="ha-type">1 අදියර</div>
+              <div class="ha-datetime">සෑම සිකුරාදාම | ප.ව. 8.30 - 10.30</div>
+            </li>
+            <li>
+              <div class="ha-type">2 අදියර</div>
+              <div class="ha-datetime">සෑම  සෙනසුරාදාම | පෙ.ව. 6.00 - 8.00</div>
+            </li>
+             <li>
+              <div class="ha-type">3 අදියර</div>
+              <div class="ha-datetime">සෑම ඉරිදාම | ප.ව. 6.00 - 8.00</div>
+            </li> 
+          </ul>
+        </div>
+
+   
+        <div class="ha-class-card">
+          <div class="ha-card-top">
+            <span class="ha-year-tag">11 වසර</span>
+            <span class="ha-medium-tag">රු.1600</span> 
+          </div>
+          <h3 class="ha-card-heading">Online Class</h3>
+          <ul class="ha-schedule-list">
+            <li>
+              <div class="ha-type">1 අදියර</div>
+              <div class="ha-datetime">සෑම සිකුරාදාම | ප.ව. 6.00 - 8.00</div>
+            </li>
+             <li>
+              <div class="ha-type">2 අදියර</div>
+              <div class="ha-datetime">සෑම සෙනසුරාදාම | ප.ව. 8.30 - 10.30</div>
+            </li> 
+            <li>
+              <div class="ha-type">3 අදියර</div>
+              <div class="ha-datetime">සෑම ඉරිදාම | ප.ව. 8.30 - 10.30</div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section> -->
+
+<section id="vishu-maths-timetable" class="vm-tt-section">
+  <div class="vm-tt-container scroll-anim fade-up">
+
+    <div class="vm-tt-header">
+      <span class="vm-tt-badge">O/L Mathematics</span>
+      <h2 class="vm-tt-title">Class Time Table – <span>Vishu Maths</span></h2>
+      <p class="vm-tt-lecturer">Vishu Kannangara</p>
+      <p class="vm-tt-role">University Lecturer in Mathematics & Information Technology</p>
+    </div>
+
+    <div class="vm-tt-grid">
+
+      <!-- Grade 6 -->
+      <article class="vm-tt-card">
+        <div class="vm-tt-card-top">
+          <h3 class="vm-tt-grade">Grade 6</h3>
+          <span class="vm-tt-time">සඳුදා 6.30 pm - 8.00 pm</span>
+        </div>
+        <div class="vm-tt-fees">
+          <p><span>Sinhala Medium</span><strong>රු.1800</strong></p>
+          <p><span>English Medium</span><strong>Rs. 2000</strong></p>
+        </div>
+        <div class="vm-tt-actions">
+          <a href="https://chat.whatsapp.com/HOGTlTRzf1Q6fvHuya6B3o" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-wa">WhatsApp Group</a>
+          <a href="https://youtu.be/pvcExAOpt2g?si=VNSdEBLR1gXS6zQL" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-yt">First Day Lesson</a>
+        </div>
+      </article>
+
+      <!-- Grade 7 -->
+      <article class="vm-tt-card">
+        <div class="vm-tt-card-top">
+          <h3 class="vm-tt-grade">Grade 7</h3>
+          <span class="vm-tt-time">අඟහරුවාදා 6.30 pm - 8.00 pm</span>
+        </div>
+        <div class="vm-tt-fees">
+          <p><span>Sinhala Medium</span><strong>රු.1800</strong></p>
+          <p><span>English Medium</span><strong>Rs. 2000</strong></p>
+        </div>
+        <div class="vm-tt-actions">
+          <a href="https://chat.whatsapp.com/JzIXOcFSPlwFn0EljU68su" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-wa">WhatsApp Group</a>
+          <a href="https://www.youtube.com/live/7s4SGadxkt8?si=UzqVgb0SdV-18N3U" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-yt">First Day Lesson</a>
+        </div>
+      </article>
+
+      <!-- Grade 8 -->
+      <article class="vm-tt-card">
+        <div class="vm-tt-card-top">
+          <h3 class="vm-tt-grade">Grade 8</h3>
+          <span class="vm-tt-time">සෙනසුරාදා 8.30 am - 10.00 am</span>
+        </div>
+        <div class="vm-tt-fees">
+          <p><span>Sinhala Medium</span><strong>රු.1800</strong></p>
+          <p><span>English Medium</span><strong>Rs. 2000</strong></p>
+        </div>
+        <div class="vm-tt-actions">
+          <a href="https://chat.whatsapp.com/BAwqmOUTujQDHqBfsC8EEj" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-wa">WhatsApp Group</a>
+          <a href="https://youtu.be/pHC31291YAM?si=Gz2vlvl3hCdm43hl" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-yt">First Day Lesson</a>
+        </div>
+      </article>
+
+      <!-- Grade 9 -->
+      <article class="vm-tt-card">
+        <div class="vm-tt-card-top">
+          <h3 class="vm-tt-grade">Grade 9</h3>
+          <span class="vm-tt-time">සෙනසුරාදා 10.30 am - 12.00 pm</span>
+        </div>
+        <div class="vm-tt-fees">
+          <p><span>Sinhala Medium</span><strong>රු.1800</strong></p>
+          <p><span>English Medium</span><strong>Rs. 2000</strong></p>
+        </div>
+        <div class="vm-tt-actions">
+          <a href="https://chat.whatsapp.com/JRUmeOStE8n7kGG8tDgay9" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-wa">WhatsApp Group</a>
+          <a href="https://www.youtube.com/live/CiS7P95Yd1M?si=NTfM-2YBr2wnEBUT" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-yt">First Day Lesson</a>
+        </div>
+      </article>
+
+      <!-- Grade 10 -->
+      <article class="vm-tt-card">
+        <div class="vm-tt-card-top">
+          <h3 class="vm-tt-grade">Grade 10</h3>
+        </div>
+        <ul class="vm-tt-sessions">
+          <li><span>Theory Class</span><strong>සෙනසුරාදා 12.30 pm - 2.30 pm</strong></li>
+          <li><span>Tute Class</span><strong>බ්‍රහස්පතින්දා 7.00 pm - 9.00 pm</strong></li>
+          <li><span>Paper Class</span><strong>ඉරිදා 7.00 pm - 9.00 pm</strong></li>
+        </ul>
+        <div class="vm-tt-fees">
+          <p><span>Sinhala Medium</span><strong>රු.2000</strong></p>
+          <p><span>English Medium</span><strong>Rs. 2000</strong></p>
+        </div>
+        <div class="vm-tt-actions">
+          <a href="https://chat.whatsapp.com/EapWqqfrBJ20ygpY7En3FB" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-wa">WhatsApp Group</a>
+          <a href="https://www.youtube.com/live/cejOaWFWX5s?si=VTGJHDi9R3DDSoX4" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-yt">First Day Lesson</a>
+        </div>
+      </article>
+
+      <!-- Grade 11 -->
+      <article class="vm-tt-card">
+        <div class="vm-tt-card-top">
+          <h3 class="vm-tt-grade">Grade 11</h3>
+        </div>
+        <ul class="vm-tt-sessions">
+          <li><span>Theory Class</span><strong>ඉරිදා 4.00 pm - 6.00 pm</strong></li>
+          <li><span>Tute Class</span><strong>අඟහරුවාදා 7.00 pm - 9.00 pm</strong></li>
+          <li><span>Paper Class</span><strong>සිකුරාදා 7.00 pm - 9.00 pm</strong></li>
+          <li><span>Revision Class</span><strong>බදාදා 7.00 pm - 10.00 pm</strong></li>
+        </ul>
+        <div class="vm-tt-fees">
+          <p><span>Sinhala Medium</span><strong>රු.2000</strong></p>
+          <p><span>English Medium</span><strong>Rs. 2000</strong></p>
+        </div>
+        <div class="vm-tt-actions">
+          <a href="https://chat.whatsapp.com/K7138IHsm8wAR9CyxfOhA0" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-wa">WhatsApp Group</a>
+          <a href="https://www.youtube.com/live/SM_rd4rnMto?si=tZsvtNPwoV94a3yz" target="_blank" rel="noopener noreferrer" class="vm-tt-btn vm-tt-btn-yt">First Day Lesson</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="student-account" class="sa-lms-acc-section">
+  <div class="sa-lms-acc-container sa-scroll-reveal">
+    <span class="sa-lms-acc-tag">LMS Portal</span>
+    <h2 class="sa-lms-acc-heading">Create new <span>Student Account</span></h2>
+    <p class="sa-lms-acc-subtext">
+      ඔන්ලයින් පන්ති, සටහන් සහ LMS පහසුකම් ලබා ගැනීමට පිවිසෙන්න. 
+    </p>
+    <a
+      href="https://mwp6.klass.lk"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="sa-lms-acc-btn"
+    >
+      Create new Student Account
+    </a>
+  </div>
+</section>
+
+
+
+<!-- Font Awesome Icons (ඔබේ පිටුවේ දැනටමත් තිබේ නම් මෙම පේළිය ඉවත් කරන්න) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+<section class="ha-pay-section">
+    <div class="ha-pay-wrapper">
+
+
+        <!-- මාතෘකාව -->
+        <div class="ha-pay-header scroll-anim fade-up">
+            <span class="ha-pay-badge">SEASON'S GREETINGS • ONLINE CLASS REGISTRATION</span>
+            <h2 class="ha-pay-title">පන්ති ගාස්තු ගෙවීමේ <span>බැංකු විස්තර</span></h2>
+            <p class="ha-pay-subtitle">පහත ඕනෑම බැංකු ගිණුමකට මුදල් බැර කර රිසිට්පත (Slip), ඔබේ නම, ශ්‍රේණිය හා මාධ්‍යය අප වෙත එවන්න.</p>
+        </div>
+
+        <!-- බැංකු ගිණුම් කාඩ්පත් දෙක -->
+        <div class="ha-pay-grid">
+
+           
+
+            <!-- Bank 2: People's Bank -->
+            <div class="ha-bank-card">
+                <div class="ha-bank-top">
+                    <div class="ha-bank-icon ha-pb-accent">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div class="scroll-anim fade-up">
+                        <h3 class="ha-bank-name">People's Bank</h3>
+                        <span class="ha-bank-tag">මහජන බැංකුව</span> <br>
+                        <span class="ha-bank-tag">මහරගම ශාඛාව</span>
+                    </div>
+                </div>
+
+                <div class="ha-acc-box scroll-anim fade-up">
+                    <span class="ha-label">ගිණුම් අංකය (Account Number)</span>
+                    <div class="ha-acc-row">
+                        <strong class="ha-acc-num">306200240023484</strong>
+                        <button type="button" class="ha-copy-btn" onclick="haCopyAcc('306200240023484', this)">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ha-holder-box scroll-anim fade-up">
+                    <span class="ha-label">ගිණුම් හිමියාගේ නම</span>
+                    <p class="ha-holder-name">K.K.S.V. Kannangara</p>
+                </div>
+            </div>
+
+            <!-- Bank 2: People's Bank -->
+            <div class="ha-bank-card">
+                <div class="ha-bank-top">
+                    <div class="ha-bank-icon ha-pb-accent">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div class="scroll-anim fade-up">
+                        <h3 class="ha-bank-name">NSB Bank</h3>
+                        <span class="ha-bank-tag">NSB බැංකුව</span> <br>
+                        <span class="ha-bank-tag">කුරුණෑගල ශාඛාව</span>
+                    </div>
+                </div>
+
+                <div class="ha-acc-box scroll-anim fade-up">
+                    <span class="ha-label">ගිණුම් අංකය (Account Number)</span>
+                    <div class="ha-acc-row">
+                        <strong class="ha-acc-num">300121821188</strong>
+                        <button type="button" class="ha-copy-btn" onclick="haCopyAcc('300121821188', this)">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ha-holder-box scroll-anim fade-up">
+                    <span class="ha-label">ගිණුම් හිමියාගේ නම</span>
+                    <p class="ha-holder-name">K.K.S.V. Kannangara</p>
+                </div>
+            </div>
+
+           
+            <!-- Bank 2: People's Bank -->
+            <div class="ha-bank-card">
+                <div class="ha-bank-top">
+                    
+                    <div class="scroll-anim fade-up">
+                        <h3 class="ha-bank-name">පහත අංකයට පමණක් ඔබේ විස්තර Whats app කරන්න</h3>
+                        
+                    </div>
+                </div>
+
+                <div class="ha-acc-box scroll-anim fade-up">
+                    <span class="ha-label">Maths Class </span>
+                    <div class="ha-acc-row">
+                        <strong class="ha-acc-num">0742752130</strong>
+                        <button type="button" class="ha-copy-btn" onclick="haCopyAcc('0742752130', this)">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+               
+
+               
+
+                
+            </div>
+
+        </div>
+
+       
+
+    </div>
+</section>
+
+
+
+
+<!-- <section id="sa-students" class="sa-stu-section">
+  <div class="sa-stu-container scroll-anim fade-up">
+    <span class="sa-stu-tag" style="align-items: center; ">Success Stories</span>
+    <h3 class="sa-stu-heading"style="text-align: center;">අපේ ළමයිගේ <span>සාර්ථකත්වය</span></h3>
+    
+
+    <div class="sa-stu-track" role="region" aria-label="Vidyarthiyara patrika">
+      <article class="sa-stu-card">
+        <img src="s1.jpg" alt="Kavindu Perera" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">Result: A A B</p>
+        <p class="sa-stu-uni">Mechanical Engineering</p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="s2.jpg" alt="Tharushi Silva" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">Result: A C C</p>
+        <p class="sa-stu-uni"></p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="s3.jpg" alt="Dilshan Fernando" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">Result: A A A</p>
+        <p class="sa-stu-uni">Peradeniya Medicine</p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="s4.jpg" alt="Nethmi Jayawardena" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">Result: A B C</p>
+        <p class="sa-stu-uni">University of Sri Jayawardanapura</p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="s5.jpg" alt="Nethmi Jayawardena" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">Result:A A A</p>
+        <p class="sa-stu-uni">University of Ruhuna</p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="s6.jpg" alt="Nethmi Jayawardena" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">Marine Engineering</p>
+        <p class="sa-stu-uni">University of Moratuwa</p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="s7.jpg" alt="Nethmi Jayawardena" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result"></p>
+        <p class="sa-stu-uni">Japura Bio Sciences</p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="s8.jpg" alt="Nethmi Jayawardena" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">Result: A C C</p>
+        <p class="sa-stu-uni"></p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="s9.jpg" alt="Nethmi Jayawardena" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">Elecronice & Telecommunications Engineering</p>
+        <p class="sa-stu-uni">University Of Wayabha</p>
+      </article>
+
+      <article class="sa-stu-card">
+        <img src="10.jpg" alt="Nethmi Jayawardena" class="sa-stu-img" />
+        <h3 class="sa-stu-name"></h3>
+        <p class="sa-stu-result">A A A</p>
+        <p class="sa-stu-uni">Rajarata Medicine</p>
+      </article>
+    </div>
+  </div>
+</section> -->
+
+
+
+<section class="ha-reg-wrapper" id="register-form">
+  <div class="ha-reg-card">
+    <div class="ha-reg-header">
+      <span class="ha-reg-badge">ONLINE REGISTRATION</span>
+      <h2 class="ha-reg-title">පන්තිය සඳහා ලියාපදිංචි වන්න</h2>
+      
+    </div>
+
+    <form id="haRegForm" class="ha-reg-form" onsubmit="haSendToWhatsApp(event)">
+      <!-- සිසුවාගේ නම -->
+      <div class="ha-reg-group">
+        <label for="haStudentName" class="ha-reg-label">සිසුවාගේ නම (Student Name)</label>
+        <input 
+          type="text" 
+          id="haStudentName" 
+          class="ha-reg-input" 
+          placeholder="උදා: කසුන් පෙරේරා" 
+          required 
+        />
+      </div>
+
+      <!-- වසර / ශ්‍රේණිය -->
+      <div class="ha-reg-group">
+        <label for="haStudentYear" class="ha-reg-label"> ශ්‍රේණිය (Grade)</label>
+        <select id="haStudentYear" class="ha-reg-input ha-reg-select" required>
+          <option value="" disabled selected>වසර තෝරන්න</option>
+          <option value="6 ශ්‍රේණිය">6 ශ්‍රේණිය</option>
+          <option value="7 ශ්‍රේණිය">7 ශ්‍රේණිය</option>
+          <option value="8 ශ්‍රේණිය">8 ශ්‍රේණිය</option>
+          <option value="9 ශ්‍රේණිය">9 ශ්‍රේණිය</option>
+          <option value="10 ශ්‍රේණිය">10 ශ්‍රේණිය</option>
+          <option value="11 ශ්‍රේණිය">11 ශ්‍රේණිය</option>
+          
+        
+        </select>
+      </div>
+
+      <!-- දිස්ත්‍රික්කය -->
+      <div class="ha-reg-group">
+        <label for="haStudentDistrict" class="ha-reg-label">දිස්ත්‍රික්කය (District)</label>
+        <select id="haStudentDistrict" class="ha-reg-input ha-reg-select" required>
+          <option value="" disabled selected>දිස්ත්‍රික්කය තෝරන්න</option>
+          <option value="Colombo (කොළඹ)">කොළඹ (Colombo)</option>
+          <option value="Gampaha (ගම්පහ)">ගම්පහ (Gampaha)</option>
+          <option value="Kalutara (කළුතර)">කළුතර (Kalutara)</option>
+          <option value="Kandy (මහනුවර)">මහනුවර (Kandy)</option>
+          <option value="Matale (මාතලේ)">මාතලේ (Matale)</option>
+          <option value="Nuwara Eliya (නුවරඑළිය)">නුවරඑළිය (Nuwara Eliya)</option>
+          <option value="Galle (ගාල්ල)">ගාල්ල (Galle)</option>
+          <option value="Matara (මාතර)">මාතර (Matara)</option>
+          <option value="Hambantota (හම්බන්තොට)">හම්බන්තොට (Hambantota)</option>
+          <option value="Kurunegala (කුරුණෑගල)">කුරුණෑගල (Kurunegala)</option>
+          <option value="Puttalam (පුත්තලම)">පුත්තලම (Puttalam)</option>
+          <option value="Anuradhapura (අනුරාධපුර)">අනුරාධපුර (Anuradhapura)</option>
+          <option value="Polonnaruwa (පොළොන්නරුව)">පොළොන්නරුව (Polonnaruwa)</option>
+          <option value="Badulla (බදුල්ල)">බදුල්ල (Badulla)</option>
+          <option value="Monaragala (මොණරාගල)">මොණරාගල (Monaragala)</option>
+          <option value="Ratnapura (රත්නපුර)">රත්නපුර (Ratnapura)</option>
+          <option value="Kegalle (කෑගල්ල)">කෑගල්ල (කෑගල්ල / Kegalle)</option>
+          <option value="Jaffna (යාපනය)">යාපනය (Jaffna)</option>
+          <option value="Kilinochchi (කිලිනොච්චි)">කිලිනොච්චි (Kilinochchi)</option>
+          <option value="Mannar (මන්නාරම)">මන්නාරම (Mannar)</option>
+          <option value="Vavuniya (වවුනියාව)">වවුනියාව (Vavuniya)</option>
+          <option value="Mullaitivu (මුලතිව්)">මුලතිව් (Mullaitivu)</option>
+          <option value="Batticaloa (මඩකලපුව)">මඩකලපුව (Batticaloa)</option>
+          <option value="Ampara (අම්පාර)">අම්පාර (Ampara)</option>
+          <option value="Trincomalee (ත්‍රිකුණාමලය)">ත්‍රිකුණාමලය (Trincomalee)</option>
+        </select>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="ha-reg-btn">
+        <span style="font-size: 15px;">WhatsApp හරහා යොමු කරන්න</span>
+        <!-- <svg class="ha-reg-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg> -->
+      </button>
+    </form>
+  </div>
+</section>
+
+
+<!-- Teacher Profile / About Section -->
+<section class="teacher-profile-section">
+  <div class="teacher-profile-container">
+    
+    <!-- Gold Bordered Photo Box -->
+    <div class="teacher-img-wrapper scroll-anim zoom-in">
+      <img src="t2.jpg" alt="Teacher Photo" class="teacher-img">
+    </div>
+
+    <!-- Teacher Bio / Details Side -->
+    <div class="teacher-details scroll-anim fade-up" data-delay="200">
+    
+      <h2 class="teacher-name">Vishu Miss</h2>
+      <p class="teacher-bio">
+        සාම්ප්‍රදායික කටපාඩම් ක්‍රමවේදයෙන් බැහැරව, විෂය කරුණු ගැඹුරින් අවබෝධ කරවමින් විභාග ප්‍රශ්න පත්‍රවලට විශ්වාසයෙන් මුහුණ දීමට සිසුන් පුහුණු කිරීම ඔහුගේ ඉගැන්වීමේ විශේෂත්වයයි..
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- සම්බන්ධ කරගැනීමේ කොටස (Contact Section) -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="contact-box" id="contact1">
+            <h2 class="section-title scroll-anim fade-up">ගුරුතුමා සම්බන්ධ කරගන්න</h2>
+            <p class="contact-description scroll-anim fade-up">පන්ති පිළිබඳ වැඩිදුර විස්තර දැනගැනීමට පහත දුරකථන අංකයට අමතන්න හෝ WhatsApp හරහා පණිවිඩයක් එවන්න.</p>
+
+            <!-- සාමාන්‍ය විස්තර -->
+            <div class="contact-details">
+                <div class="contact-item scroll-anim fade-up">
+                    <span class="contact-icon">📞</span>
+                    <p><strong>දුරකථන: <br></strong> 078 378 6186 <br> 076 080 3798 <br> 074 275 2130</p>
+                </div>
+              
+            </div>
+
+            <!-- WhatsApp බොත්තම -->
+            <div class="whatsapp-container scroll-anim fade-up">
+                <!-- 947XXXXXXXX වෙනුවට ඔයාගේ නම්බර් එක දාන්න (බිංදුව නැතුව 94 න් පටන්ගන්න) -->
+                <a href="https://wa.me/94783786186?" target="_blank" class="whatsapp-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="wa-icon" viewBox="0 0 16 16">
+                        <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+                    </svg>
+                    WhatsApp හරහා සම්බන්ධ වන්න
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer Section with Social Media Icons -->
+<footer class="site-footer">
+  <div class="footer-container">
+    
+    <!-- Footer Info -->
+    <div class="footer-info scroll-anim fade-up">
+      <h3>LOGIC එක සරලවම</h3>
+      <p>Vishu Miss | O/L Maths</p>
+    </div>
+    
+    <!-- Social Media Icons -->
+    <div class="social-icons">
+      <!-- YouTube Icon -->
+      <a href="https://youtube.com/@vishumaths1234" target="_blank" class="social-icon youtube" title="YouTube">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+
+      <a href="https://facebook.com/share/19zbSCyKfo/" target="_blank" class="social-icon facebook" title="Facebook">
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+</a>
+      
+      <!-- TikTok Icon -->
+      <a href="https://www.tiktok.com/@vishumaths1234" target="_blank" class="social-icon tiktok" title="TikTok">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+      
+      <!-- WhatsApp Icon (ඔබේ අංකය 0768223647 යොදා ඇත) -->
+      <a href="https://wa.me/94783786186?" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      </a>
+    </div>
+
+  </div>
+  
+  <div class="footer-bottom">
+    <p>&copy; 2026 Developed By Home Artist (0781227941). </p>
+  </div>
+</footer>
+
+
+
+
+
+
+
+  <!-- AOS JS Library -->
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    //mula thiyana text animation eka 
+  AOS.init({
+    once: true // Web page එක open වෙද්දි එක පාරක් විතරක් animate වෙන්න
+  });
+
+
+  //result count 
+ 
+  document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll('.counter-number');
+
+    const startCounting = (counter) => {
+      const target = +counter.getAttribute('data-target');
+      const duration = 2000; // Count වෙන්න යන මුළු කාලය (Milliseconds - 2 Seconds)
+      const stepTime = 20;
+      const totalSteps = duration / stepTime;
+      const increment = target / totalSteps;
+
+      let current = 0;
+
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          counter.innerText = target + "+"; // අගය ඉවර වුණාම අගට + සලකුණ වැටේ
+          clearInterval(timer);
+        } else {
+          counter.innerText = Math.ceil(current);
+        }
+      }, stepTime);
+    };
+
+    // User Scroll කරලා Section එකට ආවම විතරක් Count වෙන්න හදපු Observer එක
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startCounting(entry.target);
+          observer.unobserve(entry.target); // එක පාරක් වැඩ කළ පසු නතර වේ
+        }
+      });
+    }, { threshold: 0.3 });
+
+    counters.forEach(counter => {
+      observer.observe(counter);
+    });
+  });
+
+//text animation 
+document.addEventListener("DOMContentLoaded", () => {
+    const animatedTexts = document.querySelectorAll('.scroll-anim');
+
+    const textObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.getAttribute('data-delay') || 0;
+          
+          setTimeout(() => {
+            entry.target.classList.add('appear');
+          }, delay);
+
+          textObserver.unobserve(entry.target); // එක පාරක් animate වූ පසු නතර වේ
+        }
+      });
+    }, {
+      threshold: 0.15 // Text එකෙන් 15%ක් Screen එකට ආ පසු Animation එක පටන් ගනී
+    });
+
+    animatedTexts.forEach(text => textObserver.observe(text));
+  });
+
+
+
+//payment box
+    // Payment Details Modal එක Open කරන Function එක
+function openPaymentModal() {
+    document.getElementById("paymentModal").style.display = "flex";
+}
+
+// Modal එක Close කරන Function එක
+function closePaymentModal() {
+    document.getElementById("paymentModal").style.display = "none";
+}
+
+// Modal එකෙන් එලිය ක්ලික් කල විටත් auto close වන කෝඩ් එක
+window.onclick = function(event) {
+    var modal = document.getElementById("paymentModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+
+
+
+
+
+
+
+//register form
+function haSendToWhatsApp(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('haStudentName').value.trim();
+    const year = document.getElementById('haStudentYear').value;
+    const district = document.getElementById('haStudentDistrict').value;
+
+    // 0701217700 -> International format for Sri Lanka (94701217700)
+    const phoneNumber = '94783786186';
+
+    const message = 
+`*Maths with Vishu මිස්ගෙ පන්තියට ලියපදිංචි වීමට අවශ්‍යයි*
+
+👤 *නම:* ${name}
+🎓 *වසර / ශ්‍රේණිය:* ${year}
+📍 *දිස්ත්‍රික්කය:* ${district}`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+    window.open(whatsappURL, '_blank');
+  }
+
+
+
+
+
+//poto scrool
+document.addEventListener("DOMContentLoaded", () => {
+  const section = document.getElementById("ug-class-flyers");
+  if (!section) return;
+
+  const track = section.querySelector("#ugFlyerTrack");
+  const cards = section.querySelectorAll(".ug-flyer-card");
+  const dots = section.querySelectorAll(".ug-flyer-dot");
+  const prevBtn = section.querySelector(".ug-flyer-prev");
+  const nextBtn = section.querySelector(".ug-flyer-next");
+
+  let currentIndex = 0;
+
+  const goToSlide = (index) => {
+    if (index < 0) index = 0;
+    if (index >= cards.length) index = cards.length - 1;
+    currentIndex = index;
+
+    const targetCard = cards[index];
+    if (targetCard) {
+      track.scrollTo({
+        left: targetCard.offsetLeft - track.offsetLeft,
+        behavior: "smooth",
+      });
+    }
+    updateDots(index);
+  };
+
+  const updateDots = (activeIndex) => {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === activeIndex);
+    });
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      goToSlide(currentIndex - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      goToSlide(currentIndex + 1);
+    });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = parseInt(dot.getAttribute("data-index"), 10);
+      goToSlide(idx);
+    });
+  });
+
+  // Update active dot on manual touch/horizontal scroll
+  let scrollTimeout;
+  track.addEventListener("scroll", () => {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let closestIdx = 0;
+      let minDiff = Infinity;
+
+      cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft - track.offsetLeft + card.offsetWidth / 2;
+        const diff = Math.abs(trackCenter - cardCenter);
+        if (diff < minDiff) {
+          minDiff = diff;
+          closestIdx = idx;
+        }
+      });
+
+      currentIndex = closestIdx;
+      updateDots(closestIdx);
+    }, 60);
+  });
+});
+
+
+//time table
+document.addEventListener("DOMContentLoaded", () => {
+  const tabButtons = document.querySelectorAll(".ha-class-tab-btn");
+  const tabContents = document.querySelectorAll(".ha-class-content");
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // Remove active class from all buttons and contents
+      tabButtons.forEach((b) => b.classList.remove("active"));
+      tabContents.forEach((c) => c.classList.remove("active"));
+
+      // Add active class to clicked button and target content
+      btn.classList.add("active");
+      const targetId = btn.getAttribute("data-target");
+      const targetContent = document.getElementById(targetId);
+      if (targetContent) {
+        targetContent.classList.add("active");
+      }
+    });
+  });
+});
+
+
+//yt video
+document.addEventListener("DOMContentLoaded", () => {
+  const players = document.querySelectorAll(".ha-yt-player-wrapper");
+
+  players.forEach((wrapper) => {
+    const videoId = wrapper.getAttribute("data-video-id");
+    const thumbImg = wrapper.querySelector(".ha-yt-thumbnail");
+
+    // Fallback to hqdefault if maxresdefault thumbnail is unavailable
+    if (thumbImg) {
+      thumbImg.addEventListener("load", function () {
+        if (this.naturalWidth === 120) {
+          this.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+        }
+      });
+    }
+
+    // Load and autoplay iframe inside the website on click
+    wrapper.addEventListener("click", () => {
+      if (wrapper.classList.contains("is-playing")) return;
+      wrapper.classList.add("is-playing");
+
+      const iframe = document.createElement("iframe");
+      iframe.setAttribute(
+        "src",
+        `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`
+      );
+      iframe.setAttribute("title", "YouTube video player");
+      iframe.setAttribute(
+        "allow",
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      );
+      iframe.setAttribute("allowfullscreen", "true");
+
+      wrapper.innerHTML = "";
+      wrapper.appendChild(iframe);
+    });
+  });
+});
+
+
+//poto scrool
+const scSlider = document.getElementById('sc-slider');
+const scCounter = document.getElementById('sc-photo-counter');
+
+function scUpdateCounter() {
+    if (!scSlider || !scCounter) return;
+
+    const cards = scSlider.querySelectorAll('.sc-comment-card');
+    const totalPhotos = cards.length;
+
+    if (totalPhotos === 0) {
+        scCounter.textContent = "0 / 0";
+        return;
+    }
+
+    const cardWidth = cards[0].offsetWidth + 20;
+    const currentIndex = Math.round(scSlider.scrollLeft / cardWidth) + 1;
+
+    scCounter.textContent = `${currentIndex} / ${totalPhotos}`;
+}
+
+function scScrollSlider(direction) {
+    if (!scSlider) return;
+    const firstCard = scSlider.querySelector('.sc-comment-card');
+    if (!firstCard) return;
+
+    const cardWidth = firstCard.offsetWidth + 20;
+    scSlider.scrollBy({
+        left: direction * cardWidth,
+        behavior: 'smooth'
+    });
+}
+
+if (scSlider) {
+    scSlider.addEventListener('scroll', scUpdateCounter);
+    window.addEventListener('load', scUpdateCounter);
+    window.addEventListener('resize', scUpdateCounter);
+}
+
+
+
+//mal vedi vatena
+(function haInitMalvediBg() {
+  const bgLayer = document.getElementById('haFireworksBg');
+  if (!bgLayer) return;
+
+  const colors = ['#fbbf24', '#f97316', '#ffffff', '#fde047', '#fb923c'];
+  const burstCenters = [
+    { x: 20, y: 28 },
+    { x: 50, y: 22 },
+    { x: 80, y: 30 },
+    { x: 32, y: 72 },
+    { x: 72, y: 68 }
+  ];
+
+  const sparksPerBurst = 14;
+  bgLayer.innerHTML = '';
+
+  burstCenters.forEach((center, bIndex) => {
+    for (let i = 0; i < sparksPerBurst; i++) {
+      const spark = document.createElement('span');
+      spark.className = 'ha-fw-spark';
+
+      const angleDeg = (360 / sparksPerBurst) * i + (Math.random() * 14 - 7);
+      const angleRad = (angleDeg * Math.PI) / 180;
+      const distance = 45 + Math.random() * 55;
+
+      const tx = Math.cos(angleRad) * distance;
+      const ty = Math.sin(angleRad) * distance;
+      const size = (4 + Math.random() * 4.5).toFixed(1) + 'px';
+      const duration = (1.5 + Math.random() * 0.9).toFixed(2) + 's';
+      const delay = (bIndex * 0.45 + Math.random() * 0.35).toFixed(2) + 's';
+      const color = colors[(i + bIndex) % colors.length];
+
+      spark.style.left = center.x + '%';
+      spark.style.top = center.y + '%';
+      spark.style.setProperty('--ha-tx', tx.toFixed(1) + 'px');
+      spark.style.setProperty('--ha-ty', ty.toFixed(1) + 'px');
+      spark.style.setProperty('--ha-size', size);
+      spark.style.setProperty('--ha-duration', duration);
+      spark.style.setProperty('--ha-delay', delay);
+      spark.style.setProperty('--ha-angle', angleDeg.toFixed(1) + 'deg');
+      spark.style.setProperty('--ha-color', color);
+
+      bgLayer.appendChild(spark);
+    }
+  });
+})();
+
+
+
+//payment section
+function haCopyAcc(accountNumber, btnElement) {
+    navigator.clipboard.writeText(accountNumber).then(function() {
+        const originalHTML = btnElement.innerHTML;
+        btnElement.classList.add('ha-copied');
+        btnElement.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+
+        setTimeout(function() {
+            btnElement.classList.remove('ha-copied');
+            btnElement.innerHTML = originalHTML;
+        }, 2000);
+    }).catch(function() {
+        const tempInput = document.createElement('input');
+        tempInput.value = accountNumber;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        const originalHTML = btnElement.innerHTML;
+        btnElement.classList.add('ha-copied');
+        btnElement.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+
+        setTimeout(function() {
+            btnElement.classList.remove('ha-copied');
+            btnElement.innerHTML = originalHTML;
+        }, 2000);
+    });
+}
+
+
+
+ </script>
+
+</body>
+</html>
